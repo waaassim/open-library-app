@@ -1,0 +1,50 @@
+<div class="book-list-container">
+  <app-search-bar
+    (searchByTitle)="searchByTitle($event)"
+    (searchByYear)="searchByYear($event)"
+    (searchByCategory)="searchByCategory($event)">
+  </app-search-bar>
+
+  <div>
+    <div class="category-section" *ngFor="let section of categorySections">
+      <div class="category-header">
+        <h2>{{ section.label }}</h2>
+      </div>
+      <div class="books-grid">
+        <!-- Show books as they load -->
+        <div class="book-card" *ngFor="let book of section.works">
+          <div class="cover-wrap">
+            <img
+              [src]="book._coverUrl || getCoverUrl(book) || 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22340%22 viewBox=%220 0 240 340%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23222%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23bbb%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2216%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Pas d\'image</text></svg>'"
+              [alt]="book.title"
+              class="book-cover"
+              loading="lazy">
+            <button class="info-btn" (click)="viewDetails(book); $event.stopPropagation()" title="Infos">ℹ️</button>
+          </div>
+          <div class="book-info">
+            <h3 class="book-title">{{ book.title }}</h3>
+            <p class="book-author" *ngIf="book.author_name">Par {{ book.author_name[0] }}</p>
+            <p class="book-year" *ngIf="book.first_publish_year">📅 {{ book.first_publish_year }}</p>
+            <p class="book-desc" *ngIf="book.isbn && book.isbn.length">📚 Edition</p>
+            <div class="card-actions">
+              <button class="btn btn-small" (click)="addToCart(book)">Panier</button>
+              <button class="btn btn-accent btn-small" (click)="buy(book)">Acheter</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Show skeletons while loading -->
+        <ng-container *ngIf="section.works.length < 3">
+          <div class="book-card skeleton" *ngFor="let i of [1,2,3]">
+            <div class="skeleton-cover"></div>
+            <div class="book-info">
+              <div class="skeleton-line skeleton-title"></div>
+              <div class="skeleton-line skeleton-text"></div>
+              <div class="skeleton-line skeleton-text short"></div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

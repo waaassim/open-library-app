@@ -1,0 +1,32 @@
+<header class="head-bar">
+  <div class="head-inner container">
+    <div class="brand">
+      <h1>IHEC</h1>
+      <div class="slogan">Bibliothèque Numérique Premium</div>
+    </div>
+    <div class="actions">
+      <button class="cart-btn" (click)="toggle()" aria-label="Panier">
+        🛒 <span class="count" *ngIf="(cartCount$ | async) as c">{{ c }}</span>
+      </button>
+
+      <div class="cart-dropdown" *ngIf="open">
+        <div class="cart-list">
+          <div *ngIf="(cartItems$ | async) as items">
+            <div *ngIf="items.length === 0" class="empty">Votre panier est vide.</div>
+            <div *ngFor="let it of items" class="cart-item">
+              <img *ngIf="it.cover_id" [src]="'https://covers.openlibrary.org/b/id/'+it.cover_id+'-S.jpg'" alt="cover" />
+              <div class="meta">
+                <div class="title">{{ it.title }}</div>
+                <div class="qty">Qty: {{ it.quantity }}</div>
+              </div>
+              <button class="remove" (click)="remove(it.title)">✕</button>
+            </div>
+          </div>
+        </div>
+        <div class="cart-actions">
+          <button class="btn" (click)="clear()">Vider le panier</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

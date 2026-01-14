@@ -1,0 +1,32 @@
+<div class="search-bar">
+  <div class="search-field">
+    <label for="title">Recherche par titre:</label>
+    <input
+      type="text"
+      id="title"
+      [(ngModel)]="titleQuery"
+      placeholder="Entrez le titre du livre"
+      (keyup.enter)="onSearchTitle()">
+    <button (click)="onSearchTitle()">Rechercher</button>
+  </div>
+
+  <div class="search-field">
+    <label for="year">Recherche par année:</label>
+    <input
+      type="number"
+      id="year"
+      [(ngModel)]="yearQuery"
+      placeholder="Année de publication"
+      (keyup.enter)="onSearchYear()">
+    <button (click)="onSearchYear()">Rechercher</button>
+  </div>
+
+    <div class="search-field">
+      <label for="category">Catégorie:</label>
+      <select id="category" [(ngModel)]="category" (change)="onSearchCategory()">
+        <option value="">-- Choisir --</option>
+        <option *ngFor="let c of categories" [value]="c.value">{{ c.label }}</option>
+      </select>
+      <button (click)="onSearchCategory()">Filtrer</button>
+    </div>
+</div>

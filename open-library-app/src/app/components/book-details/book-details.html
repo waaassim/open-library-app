@@ -1,0 +1,35 @@
+<div class="book-details-container">
+  <button class="back-button" (click)="goBack()">← Retour à la liste</button>
+
+  <div *ngIf="loading" class="loading">Chargement des détails...</div>
+
+  <div class="book-details" *ngIf="!loading && book">
+    <div class="book-cover-section">
+      <img
+        [src]="getCoverUrl(book) || 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22600%22 viewBox=%220 0 400 600%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23222%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23bbb%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Pas d\'image</text></svg>'"
+        [alt]="book.title"
+        class="book-cover-large">
+    </div>
+
+    <div class="book-info-section">
+      <h1>{{ book.title }}</h1>
+      <h2 *ngIf="book.subtitle">{{ book.subtitle }}</h2>
+
+      <div class="detail-item" *ngIf="book.first_publish_date">
+        <strong>Première édition:</strong> {{ book.first_publish_date }}
+      </div>
+
+      <div class="detail-item" *ngIf="book.authors">
+        <strong>Auteur(s):</strong>
+        <span *ngFor="let author of book.authors; let last = last">
+          {{ author.author?.key }}{{ !last ? ', ' : '' }}
+        </span>
+      </div>
+
+      <div class="description">
+        <strong>Description:</strong>
+        <p>{{ getDescription() }}</p>
+      </div>
+    </div>
+  </div>
+</div>
